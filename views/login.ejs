@@ -1,0 +1,26 @@
+<% include partials/header %>
+
+        <div class="auth-container">
+            <div class="auth-card">
+                <h2>登录账号</h2>
+                <% if (error) { %>
+                    <div class="error-message"><%= error %></div>
+                <% } %>
+                <form action="/login" method="post">
+                    <div class="form-group">
+                        <label for="email">邮箱</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">密码</label>
+                        <input type="password" id="password" name="password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">登录</button>
+                </form>
+                <div class="auth-links">
+                    <p>没有账号？<a href="/register">立即注册</a></p>
+                </div>
+            </div>
+        </div>
+
+<% include partials/footer %>

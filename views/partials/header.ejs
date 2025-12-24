@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI工具导航 - <%= title || '首页' %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <a href="/">AI工具导航</a>
+                </div>
+                <nav class="nav">
+                    <ul>
+                        <li><a href="/">首页</a></li>
+                        <li><a href="/categories">分类</a></li>
+                        <% if (session.user) { %>
+                            <li><a href="/profile">个人中心</a></li>
+                            <% if (session.user.is_admin) { %>
+                                <li><a href="/admin">后台管理</a></li>
+                            <% } %>
+                            <li><a href="/logout">退出登录</a></li>
+                        <% } else { %>
+                            <li><a href="/login">登录</a></li>
+                            <li><a href="/register">注册</a></li>
+                        <% } %>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <main class="main">
+        <div class="container">

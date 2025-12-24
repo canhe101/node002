@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>网站管理 - AI工具导航</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <div class="container">
+        <div class="admin-container">
+            <h1>网站管理</h1>
+            
+            <div class="admin-section">
+                <h2>添加新网站</h2>
+                <form action="/admin/websites/add" method="POST" class="form">
+                    <div class="form-group">
+                        <label for="title">标题</label>
+                        <input type="text" id="title" name="title" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="image_url">图片URL</label>
+                        <input type="url" id="image_url" name="image_url">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">简介</label>
+                        <textarea id="description" name="description" rows="3" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jump_url">跳转URL</label>
+                        <input type="url" id="jump_url" name="jump_url" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category_id">分类</label>
+                        <select id="category_id" name="category_id" required>
+                            <% categories.forEach(category => { %>
+                                <option value="<%= category.id %>" <% if (category.id == selectedCategory) { %>selected<% } %>><%= category.name %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn btn-primary">添加网站</button>
+                </form>
+            </div>
+            
+            <div class="admin-section">
+                <h2>网站列表</h2>
+                <table class="admin-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>标题</th>
+                            <th>分类</th>
+                            <th>创建时间</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <% websites.forEach(website => { %>
+                            <tr>
+                                <td><%= website.id %></td>
+                                <td><%= website.title %></td>
+                                <td><%= website.category_name %></td>
+                                <td><%= website.created_at %></td>
+                                <td>
+                                    <a href="/admin/websites/edit/<%= website.id %>" class="btn btn-sm btn-secondary">编辑</a>
+                                    <a href="/admin/websites/delete/<%= website.id %>" class="btn btn-sm btn-danger" onclick="return confirm('确定要删除这个网站吗？')">删除</a>
+                                </td>
+                            </tr>
+                        <% }) %>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    
+    <%- include('../partials/footer') %>
+</body>
+</html>

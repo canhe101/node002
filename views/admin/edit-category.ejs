@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑分类 - AI工具导航</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <div class="container">
+        <div class="admin-container">
+            <h1>编辑分类</h1>
+            
+            <div class="admin-section">
+                <h2>分类信息</h2>
+                <form action="/admin/categories/update/<%= category.id %>" method="POST" class="form">
+                    <div class="form-group">
+                        <label for="name">分类名称</label>
+                        <input type="text" id="name" name="name" value="<%= category.name %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="description">分类描述</label>
+                        <textarea id="description" name="description" rows="3"><%= category.description %></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">更新分类</button>
+                        <a href="/admin/categories" class="btn btn-secondary">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <%- include('../partials/footer') %>
+</body>
+</html>

@@ -1,0 +1,25 @@
+{
+  "name": "ai-tool-navigator",
+  "version": "1.0.0",
+  "description": "AI工具导航网站",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "keywords": ["ai", "tool", "navigator"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "ejs": "^3.1.9",
+    "@supabase/supabase-js": "^2.39.7",
+    "express-session": "^1.17.3",
+    "cookie-parser": "^1.4.6",
+    "body-parser": "^1.20.2",
+    "dotenv": "^16.4.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.3"
+  }
+}

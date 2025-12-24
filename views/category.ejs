@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="container">
+  <h1><%= category.name %>分类</h1>
+  <p class="category-description"><%= category.description %></p>
+  
+  <!-- 网站卡片 -->
+  <div class="websites">
+    <h2>工具列表</h2>
+    <div class="website-grid">
+      <% websites.forEach(website => { %>
+        <div class="website-card">
+          <div class="website-image">
+            <img src="<%= website.image_url %>" alt="<%= website.title %>">
+          </div>
+          <h3 class="website-title"><%= website.title %></h3>
+          <p class="website-description"><%= website.description %></p>
+          <a href="<%= website.jump_url %>" target="_blank" class="btn-primary">访问网站</a>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

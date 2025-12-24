@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>编辑网站 - AI工具导航</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <%- include('../partials/header') %>
+    
+    <div class="container">
+        <div class="admin-container">
+            <h1>编辑网站</h1>
+            
+            <div class="admin-section">
+                <h2>网站信息</h2>
+                <form action="/admin/websites/update/<%= website.id %>" method="POST" class="form">
+                    <div class="form-group">
+                        <label for="title">标题</label>
+                        <input type="text" id="title" name="title" value="<%= website.title %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="image_url">图片URL</label>
+                        <input type="url" id="image_url" name="image_url" value="<%= website.image_url %>">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">简介</label>
+                        <textarea id="description" name="description" rows="3" required><%= website.description %></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="jump_url">跳转URL</label>
+                        <input type="url" id="jump_url" name="jump_url" value="<%= website.jump_url %>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="category_id">分类</label>
+                        <select id="category_id" name="category_id" required>
+                            <% categories.forEach(category => { %>
+                                <option value="<%= category.id %>" <% if (category.id == website.category_id) { %>selected<% } %>><%= category.name %></option>
+                            <% }) %>
+                        </select>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">更新网站</button>
+                        <a href="/admin/websites" class="btn btn-secondary">取消</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <%- include('../partials/footer') %>
+</body>
+</html>
